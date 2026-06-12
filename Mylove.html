@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Lindsay ❤️</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    overflow:hidden;
+    background:#000;
+    font-family:'Segoe UI',sans-serif;
+    min-height:100vh;
+}
+
+/* Hintergrund-Herzchen */
+
+.bg-heart{
+    position:absolute;
+    color:#ff6aa9;
+    opacity:0.15;
+    filter:blur(2.5px);
+    text-shadow:0 0 18px #ff6aa9;
+    animation:float 20s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+/* Herz-Striche */
+
+.line{
+    position:absolute;
+    width:12px;
+    height:3px;
+    background:#ff5a9f;
+    border-radius:10px;
+    box-shadow:0 0 10px #ff5a9f;
+    opacity:0;
+    transition:opacity 2s ease;
+    pointer-events:none;
+}
+
+/* Content */
+
+#content{
+    position:absolute;
+    top:38%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    opacity:0;
+    width:min(92vw, 560px);
+    padding:0 10px;
+    z-index:5;
+}
+
+#name{
+    color:white;
+    font-size:clamp(2.2rem, 7vw, 3rem);
+    text-shadow:0 0 20px #ff6aa9;
+    transition:all 2s ease;
+    line-height:1.1;
+}
+
+.moveUp{
+    transform:translateY(-85px);
+}
+
+/* Dieser Block sitzt mittiger im Herz */
+#heartText{
+    transform:translateY(55px);
+}
+
+#subtitle{
+    opacity:0;
+    color:#ffc0dc;
+    font-size:clamp(1rem, 3.8vw, 1.2rem);
+    line-height:1.4;
+    transition:opacity 2s ease;
+    text-shadow:
+        0 0 8px #000,
+        0 0 16px #000,
+        0 0 14px #ff6aa9;
+}
+
+/* Buttons */
+
+#buttons{
+    margin-top:25px;
+    opacity:0;
+    transition:opacity 2s ease;
+}
+
+button{
+    margin:8px;
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    background:#1f3fa3;
+    color:#ffd700;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(31,63,163,0.8);
+    transition:0.3s;
+    font-size:0.98rem;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* Nachricht */
+
+#message{
+    display:none;
+    margin:20px auto 0;
+    max-width:500px;
+    color:white;
+    line-height:1.6;
+    text-shadow:
+        0 0 8px #000,
+        0 0 16px #000;
+    font-size:1rem;
+    padding:0 10px;
+}
+
+/* Tablet / kleiner Desktop */
+
+@media (max-width: 900px){
+
+    .moveUp{
+        transform:translateY(-75px);
+    }
+
+    #heartText{
+        transform:translateY(48px);
+    }
+}
+
+/* Handy */
+
+@media (max-width: 600px){
+
+    #content{
+        top:36%;
+        width:94vw;
+    }
+
+    #name{
+        font-size:2.2rem;
+    }
+
+    .moveUp{
+        transform:translateY(-68px);
+    }
+
+    #heartText{
+        transform:translateY(40px);
+    }
+
+    #subtitle{
+        font-size:1rem;
+        line-height:1.35;
+    }
+
+    #buttons{
+        margin-top:18px;
+    }
+
+    button{
+        display:block;
+        width:min(82vw, 280px);
+        margin:10px auto;
+        padding:13px 18px;
+        font-size:0.95rem;
+    }
+
+    #message{
+        max-width:88vw;
+        font-size:0.95rem;
+        line-height:1.55;
+    }
+
+    .bg-heart{
+        opacity:0.18;
+    }
+}
+
+/* Sehr kleine Displays */
+
+@media (max-width: 380px){
+
+    #content{
+        top:35%;
+    }
+
+    #name{
+        font-size:2rem;
+    }
+
+    .moveUp{
+        transform:translateY(-60px);
+    }
+
+    #heartText{
+        transform:translateY(34px);
+    }
+
+    #subtitle{
+        font-size:0.95rem;
+    }
+
+    button{
+        width:84vw;
+        font-size:0.92rem;
+    }
+
+    #message{
+        font-size:0.9rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div id="heartContainer"></div>
+
+<div id="content">
+
+    <div id="name">Lindsay</div>
+
+    <div id="heartText">
+
+        <div id="subtitle">
+            Alles Gute zu unserem<br>
+            10. gemeinsamen Monat ❤️
+        </div>
+
+        <div id="buttons">
+
+            <button onclick="toggleMessage()">
+                Öffne mich
+            </button>
+
+            <button onclick="playMusic()">
+                Spiel unser Lied
+            </button>
+
+            <div id="message">
+
+                Liebe Lindsay,<br><br>
+
+                Heute sind es schon 10 Monate.
+                10 Monate voller Erinnerungen,
+                gemeinsamer Momente,
+                Lachen und Liebe. ❤️<br><br>
+
+                Danke, dass du an meiner Seite bist.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="music">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Hintergrundherzen */
+
+for(let i=0;i<20;i++){
+
+    const h=document.createElement("div");
+
+    h.className="bg-heart";
+    h.innerHTML="❤";
+
+    h.style.left=Math.random()*100+"vw";
+    h.style.top=Math.random()*100+"vh";
+
+    h.style.fontSize=(20+Math.random()*40)+"px";
+    h.style.animationDuration=(15+Math.random()*20)+"s";
+    h.style.animationDelay=(-Math.random()*20)+"s";
+
+    document.body.appendChild(h);
+}
+
+/* Herzform */
+
+function heart(t){
+    return {
+        x:16*Math.pow(Math.sin(t),3),
+        y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+    };
+}
+
+const container=document.getElementById("heartContainer");
+const lines=[];
+const count=120;
+
+let animationStarted=false;
+let nameShown=false;
+let movedUp=false;
+let subtitleShown=false;
+let buttonsShown=false;
+
+function getHeartScale(){
+    const w=window.innerWidth;
+
+    if(w <= 380) return 10.5;
+    if(w <= 600) return 12.5;
+    if(w <= 900) return 15;
+    return 18;
+}
+
+function drawHeart(keepVisible=false){
+
+    container.innerHTML="";
+    lines.length=0;
+
+    const cx=window.innerWidth/2;
+    const cy=window.innerHeight/2;
+    const scale=getHeartScale();
+
+    for(let i=0;i<count;i++){
+
+        const line=document.createElement("div");
+
+        line.className="line";
+
+        const p=heart((Math.PI*2/count)*i);
+
+        line.style.left=(cx+p.x*scale)+"px";
+        line.style.top=(cy+p.y*scale)+"px";
+
+        line.style.transform=`rotate(${Math.random()*360}deg)`;
+
+        if(keepVisible){
+            line.style.opacity=1;
+        }
+
+        container.appendChild(line);
+        lines.push(line);
+    }
+}
+
+drawHeart();
+
+/* Herz langsam aufbauen */
+
+function startSequence(){
+
+    animationStarted=true;
+
+    lines.forEach((line,index)=>{
+        setTimeout(()=>{
+            if(line) line.style.opacity=1;
+        },index*20);
+    });
+
+    /* Name / Content */
+    setTimeout(()=>{
+        document.getElementById("content").style.opacity=1;
+        nameShown=true;
+    },2500);
+
+    /* Name höher bewegen */
+    setTimeout(()=>{
+        document.getElementById("name").classList.add("moveUp");
+        movedUp=true;
+    },4000);
+
+    /* Text anzeigen */
+    setTimeout(()=>{
+        document.getElementById("subtitle").style.opacity=1;
+        subtitleShown=true;
+    },5000);
+
+    /* Buttons */
+    setTimeout(()=>{
+        document.getElementById("buttons").style.opacity=1;
+        buttonsShown=true;
+    },6500);
+}
+
+startSequence();
+
+function toggleMessage(){
+
+    const msg=document.getElementById("message");
+
+    msg.style.display=
+        msg.style.display==="block"
+        ? "none"
+        : "block";
+}
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* Bei Resize Herz neu anpassen */
+
+window.addEventListener("resize", ()=>{
+
+    drawHeart(animationStarted);
+
+    if(nameShown){
+        document.getElementById("content").style.opacity=1;
+    }
+
+    if(movedUp){
+        document.getElementById("name").classList.add("moveUp");
+    }
+
+    if(subtitleShown){
+        document.getElementById("subtitle").style.opacity=1;
+    }
+
+    if(buttonsShown){
+        document.getElementById("buttons").style.opacity=1;
+    }
+});
+
+</script>
+
+</body>
+</html>
